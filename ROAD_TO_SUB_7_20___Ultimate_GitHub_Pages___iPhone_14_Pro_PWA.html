@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport iPhone 14 Pro : Dynamic Island & Home Indicator -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <!-- Balises PWA iOS Safari ("Sur l'écran d'accueil") -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sub 7'20">
+    <meta name="theme-color" content="#07080B">
+    <meta name="description" content="Programme quotidien 15 min de mobilité hanche & montée de genoux — Objectif Sub 7'20 sur 60m pour Ismael Fofana (GA Noisy-le-Grand).">
+    <meta name="format-detection" content="telephone=no">
+
+    <title>ROAD TO SUB 7'20 — Ismael Fofana | GA Noisy-le-Grand</title>
+
+    <!-- Icônes & Manifest PWA générés dynamiquement en inline -->
+    <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="">
+    <link id="faviconLink" rel="icon" type="image/png" href="">
+    <link id="webManifestLink" rel="manifest" href="">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Barlow Condensed + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Barlow Condensed', 'sans-serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07080B',
+                        carbon: '#0F1218',
+                        elevated: '#161B24',
+                        sprint: '#FF5500',
+                        gold: '#FFB800',
+                        emeraldTrack: '#10B981',
+                        cyanPulse: '#38BDF8',
+                    },
+                    animation: {
+                        'flame-dance': 'flameDance 1.5s ease-in-out infinite alternate',
+                        'pop-in': 'popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        flameDance: {
+                            '0%': { transform: 'scale(1) rotate(-3deg)', filter: 'drop-shadow(0 0 8px rgba(255, 85, 0, 0.6))' },
+                            '100%': { transform: 'scale(1.12) rotate(3deg)', filter: 'drop-shadow(0 0 16px rgba(255, 184, 0, 0.95))' }
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95) translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(255, 85, 0, 0.35)' },
+                            '50%': { boxShadow: '0 0 0 8px rgba(255, 85, 0, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --sat: env(safe-area-inset-top, 0px);
+            --sab: env(safe-area-inset-bottom, 0px);
+            --sal: env(safe-area-inset-left, 0px);
+            --sar: env(safe-area-inset-right, 0px);
+        }
+
+        html, body {
+            background-color: #07080B;
+            color: #F8FAFC;
+            overscroll-behavior-y: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 15% 5%, rgba(255, 85, 0, 0.12), transparent 36%),
+                radial-gradient(circle at 88% 85%, rgba(255, 184, 0, 0.08), transparent 40%),
+                linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+        }
+
+        /* Anti-zoom Safari iOS sur champs texte */
+        input, select, textarea {
+            user-select: text;
+            -webkit-user-select: text;
+            font-size: 16px !important;
+        }
+
+        .ios-header-safe {
+            padding-top: calc(max(var(--sat), 12px) + 6px);
+            padding-left: calc(var(--sal) + 14px);
+            padding-right: calc(var(--sar) + 14px);
+        }
+
+        .ios-tabbar-safe {
+            padding-bottom: calc(max(var(--sab), 10px) + 2px);
+            padding-left: calc(var(--sal) + 6px);
+            padding-right: calc(var(--sar) + 6px);
+        }
+
+        .ios-main-pb {
+            padding-bottom: calc(max(var(--sab), 18px) + 92px);
+        }
+
+        .glass-panel {
+            background: rgba(15, 18, 24, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(22, 27, 36, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Animations biomécaniques SVG des 7 exercices */
+        @keyframes hip9090Swing {
+            0%, 100% { transform: rotate(-22deg); }
+            50% { transform: rotate(22deg); }
+        }
+        @keyframes lungePulse {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(10px); }
+        }
+        @keyframes wallKneeDrive {
+            0%, 100% { transform: rotate(0deg); }
+            45%, 65% { transform: rotate(-68deg); }
+        }
+        @keyframes fireHydrantCircle {
+            0% { transform: rotate(0deg) translateY(0); }
+            35% { transform: rotate(-38deg) translateY(-4px); }
+            70% { transform: rotate(-18deg) translateY(-9px); }
+            100% { transform: rotate(0deg) translateY(0); }
+        }
+        @keyframes seatedLegRaise {
+            0%, 100% { transform: rotate(0deg); }
+            40%, 65% { transform: rotate(-34deg); }
+        }
+        @keyframes standingKneeSnap {
+            0%, 100% { transform: rotate(0deg); }
+            25%, 45% { transform: rotate(-78deg); }
+        }
+        @keyframes aSkipLeft {
+            0%, 100% { transform: rotate(-72deg); }
+            50% { transform: rotate(18deg); }
+        }
+        @keyframes aSkipRight {
+            0%, 100% { transform: rotate(18deg); }
+            50% { transform: rotate(-72deg); }
+        }
+
+        .anim-9090 { transform-origin: 50px 58px; animation: hip9090Swing 3.2s ease-in-out infinite; }
+        .anim-lunge { animation: lungePulse 2.8s ease-in-out infinite; }
+        .anim-wall-knee { transform-origin: 52px 54px; animation: wallKneeDrive 3s ease-in-out infinite; }
+        .anim-hydrant { transform-origin: 58px 54px; animation: fireHydrantCircle 2.8s ease-in-out infinite; }
+        .anim-seated-leg { transform-origin: 42px 66px; animation: seatedLegRaise 3s ease-in-out infinite; }
+        .anim-stand-knee { transform-origin: 50px 52px; animation: standingKneeSnap 2.2s ease-in-out infinite; }
+        .anim-askip-l { transform-origin: 50px 50px; animation: aSkipLeft 0.75s ease-in-out infinite; }
+        .anim-askip-r { transform-origin: 50px 50px; animation: aSkipRight 0.75s ease-in-out infinite; }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 90;
+        }
+    </style>
+
+    <!-- Génération immédiate des icônes PWA (180x180 & 512x512) + Web App Manifest inline pour GitHub Pages -->
+    <script>
+        (function initInlinePwaAssets() {
+            function renderAppIcon(size) {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const s = size / 180;
+
+                // Fond Obsidian #07080B
+                ctx.fillStyle = '#07080B';
+                ctx.fillRect(0, 0, size, size);
+
+                // Halo radial Sprint Orange / Gold
+                const rad = ctx.createRadialGradient(90 * s, 78 * s, 10 * s, 90 * s, 90 * s, 96 * s);
+                rad.addColorStop(0, 'rgba(255, 85, 0, 0.5)');
+                rad.addColorStop(0.58, 'rgba(255, 184, 0, 0.18)');
+                rad.addColorStop(1, 'rgba(7, 8, 11, 0)');
+                ctx.fillStyle = rad;
+                ctx.fillRect(0, 0, size, size);
+
+                // Double anneau piste d'athlétisme
+                ctx.strokeStyle = '#FF5500';
+                ctx.lineWidth = 5.5 * s;
+                ctx.beginPath();
+                ctx.arc(90 * s, 90 * s, 75 * s, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(255, 184, 0, 0.45)';
+                ctx.lineWidth = 2 * s;
+                ctx.beginPath();
+                ctx.arc(90 * s, 90 * s, 66 * s, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Flamme dorée vectorielle
+                ctx.save();
+                ctx.translate(90 * s, 46 * s);
+                ctx.scale(s, s);
+                const flameGrad = ctx.createLinearGradient(0, -18, 0, 18);
+                flameGrad.addColorStop(0, '#FFB800');
+                flameGrad.addColorStop(1, '#FF5500');
+                ctx.fillStyle = flameGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, -18);
+                ctx.bezierCurveTo(12, -6, 15, 6, 8, 14);
+                ctx.bezierCurveTo(4, 18, -4, 18, -8, 14);
+                ctx.bezierCurveTo(-15, 6, -11, -5, -3, -11);
+                ctx.bezierCurveTo(-3, -6, 0, -12, 0, -18);
+                ctx.fill();
+                ctx.restore();
+
+                // Texte chrono 7"20
+                const textGrad = ctx.createLinearGradient(30 * s, 90 * s, 150 * s, 130 * s);
+                textGrad.addColorStop(0, '#FFFFFF');
+                textGrad.addColorStop(0.5, '#FFB800');
+                textGrad.addColorStop(1, '#FF5500');
+                ctx.fillStyle = textGrad;
+                ctx.font = `900 ${Math.round(41 * s)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('7"20', 90 * s, 103 * s);
+
+                // Sous-titre 60M SPRINT
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = `800 ${Math.round(12 * s)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+                ctx.fillText('SUB 60M · FFA', 90 * s, 136 * s);
+
+                return canvas.toDataURL('image/png');
+            }
+
+            try {
+                const icon180 = renderAppIcon(180);
+                const icon512 = renderAppIcon(512);
+
+                const appleLink = document.getElementById('appleTouchIconLink');
+                const favLink = document.getElementById('faviconLink');
+                if (appleLink) appleLink.href = icon180;
+                if (favLink) favLink.href = icon180;
+
+                const manifest = {
+                    name: "ROAD TO SUB 7'20 — Ismael Fofana",
+                    short_name: "Sub 7'20",
+                    description: "Routine quotidienne 15 min mobilité & montée de genoux — Objectif Sub 7'20 sur 60m.",
+                    start_url: window.location.pathname || "./",
+                    scope: "./",
+                    display: "standalone",
+                    orientation: "portrait",
+                    background_color: "#07080B",
+                    theme_color: "#07080B",
+                    icons: [
+                        { src: icon180, sizes: "180x180", type: "image/png", purpose: "any" },
+                        { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestLink = document.getElementById('webManifestLink');
+                if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+            } catch (err) {
+                console.warn("PWA inline manifest fallback:", err);
+            }
+        })();
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Canvas Confettis Célébration -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- ==================== HEADER STICKY DYNAMIC ISLAND ==================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-white/10 ios-header-safe pb-2.5">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+            <!-- Identité & Club -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sprint to-gold text-obsidian font-display font-black italic flex items-center justify-center text-base tracking-tight shadow-lg shadow-sprint/30 shrink-0">
+                    7"20
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-display font-black italic text-lg sm:text-xl tracking-wide uppercase text-white leading-none truncate">
+                            ROAD TO SUB 7'20
+                        </h1>
+                        <span id="offlineStatusBadge" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emeraldTrack/15 text-emeraldTrack border border-emeraldTrack/30 shrink-0">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emeraldTrack"></span> PWA OK
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 truncate mt-0.5">Ismael Fofana · GA Noisy-le-Grand</p>
+                </div>
+            </div>
+
+            <!-- Pilules Droite : Compte à rebours Meeting + Son + Strike -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <!-- Pilule Compte à rebours Meeting -->
+                <button onclick="switchTab('settings')" title="Modifier la date de compétition"
+                    class="hidden xs:flex sm:flex items-center gap-1 px-2 py-1.5 rounded-xl glass-card text-[11px] font-bold text-cyanPulse border border-cyanPulse/30 active:scale-95 transition cursor-pointer">
+                    <i data-lucide="flag" class="w-3 h-3"></i>
+                    <span id="headerRaceCountdown">J-30</span>
+                </button>
+
+                <!-- Bouton Son -->
+                <button id="soundToggleBtn" onclick="toggleSound()" aria-label="Activer ou couper le son"
+                    class="p-2 rounded-xl glass-card active:scale-95 transition cursor-pointer">
+                    <i data-lucide="volume-2" id="soundIcon" class="w-4 h-4 text-emeraldTrack"></i>
+                </button>
+
+                <!-- Pilule Strike Quotidien -->
+                <button onclick="switchTab('badges')"
+                    class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-sprint/25 to-gold/20 border border-gold/45 active:scale-95 transition cursor-pointer">
+                    <span class="text-sm animate-flame-dance inline-block">🔥</span>
+                    <span id="headerStreakValue" class="font-mono font-extrabold text-sm text-gold tabular-nums">0</span>
+                    <span class="text-[11px] font-bold text-amber-200/80">j</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENU PRINCIPAL (5 ONGLETS NATIFS iOS) ==================== -->
+    <main class="max-w-3xl w-full mx-auto px-3.5 sm:px-4 pt-3.5 ios-main-pb flex-1">
+
+        <!-- BANNIÈRE INSTALLATION iPHONE (Safari non-standalone uniquement) -->
+        <div id="iosInstallBanner" class="hidden mb-3.5 glass-panel rounded-2xl p-3 border border-sprint/40 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sprint to-gold flex items-center justify-center text-obsidian font-display font-black italic text-sm shrink-0">
+                    iOS
+                </div>
+                <div class="min-w-0">
+                    <p class="text-xs font-extrabold text-white truncate">Ajouter sur ton écran d'accueil</p>
+                    <p class="text-[11px] text-slate-300 truncate">Icône 7"20 + plein écran sans barre Safari</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openIosInstallGuide()"
+                    class="px-3 py-2 rounded-xl bg-sprint text-white text-xs font-extrabold uppercase tracking-wide active:scale-95 transition cursor-pointer">
+                    Guide
+                </button>
+                <button onclick="dismissInstallBanner()" aria-label="Masquer"
+                    class="p-2 rounded-xl text-slate-400 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ONGLET 1 : SÉANCE DU JOUR (STRIKE + CALENDRIER L-D + CHRONO COACH 15 MIN) -->
+        <!-- ========================================================================= -->
+        <div id="tab-session" class="space-y-3.5">
+
+            <!-- Carte Héro Strike, Jokers & Compte à rebours Meeting -->
+            <section class="glass-panel rounded-3xl p-4 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-36 h-36 bg-sprint/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <!-- Flamme + Compteur Strike -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sprint/25 to-gold/15 border border-sprint/40 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7 animate-flame-dance" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2C12 2 18 7.5 18 13.5C18 17.5 15.3 21 12 21C8.7 21 6 17.5 6 13.5C6 10.5 7.8 7.8 9.2 6.5C9.2 8.5 10.5 9.8 10.5 9.8C10.5 9.8 10 6.5 12 2Z" fill="url(#flameGradHero)"/>
+                                <defs>
+                                    <linearGradient id="flameGradHero" x1="12" y1="2" x2="12" y2="21" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#FFB800"/>
+                                        <stop offset="1" stop-color="#FF5500"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline gap-1.5">
+                                <span id="heroStreakValue" class="font-mono text-3xl font-extrabold text-white tabular-nums">0</span>
+                                <span id="heroStreakUnit" class="text-xs font-bold text-slate-300">jours de Strike</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span id="heroLevelPill" class="text-[11px] font-bold text-gold">Palier 7"85 · 0 XP</span>
+                                <span class="text-slate-600">•</span>
+                                <span id="heroJokerBadge" class="text-[11px] font-bold text-cyanPulse flex items-center gap-1" title="Protège automatiquement ton Strike si tu manques 1 jour">
+                                    ❄️ <span id="heroJokerCount">0</span>/2 Joker
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statut du Jour + Objectif Meeting -->
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                        <div id="dailyStatusPill" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-gold/15 text-gold border border-gold/40 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                            À faire
+                        </div>
+                        <button onclick="switchTab('settings')" class="text-[11px] font-bold text-slate-400 hover:text-cyanPulse flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="calendar" class="w-3 h-3 text-cyanPulse"></i>
+                            <span id="heroRaceLabel">Clamart · J-30</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calendrier Semaine Lundi -> Dimanche -->
+                <div class="mt-3.5 pt-3 border-t border-white/10">
+                    <div id="weekCalendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+                </div>
+            </section>
+
+            <!-- Encart Points de Vigilance Technique (3 règles d'or) -->
+            <div class="glass-card rounded-2xl p-3 border-l-4 border-l-gold flex items-start gap-2.5">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+                <div class="text-[11px] sm:text-xs text-slate-200 leading-snug">
+                    <span class="font-extrabold uppercase text-gold tracking-wide">Vigilance sprint :</span>
+                    <strong>Ne pas cambrer</strong> le bas du dos · Garder le <strong>pied flex</strong> · <strong>Éviter</strong> juste avant une course.
+                </div>
+            </div>
+
+            <!-- ==================== CHRONOMÈTRE INTERACTIF 15 MIN (900s) ==================== -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 shadow-2xl relative overflow-hidden">
+
+                <!-- VUE 1 : APERÇU & LANCEMENT -->
+                <div id="timerOverviewView" class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sprint/15 text-sprint border border-sprint/35 text-[11px] font-extrabold">
+                            <i data-lucide="timer" class="w-3.5 h-3.5"></i> 15 MIN (900s) · 4 PHASES · 7 EXOS
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="toggleVoiceCoach()" id="voiceOverviewBtn"
+                                class="px-2.5 py-1 rounded-lg glass-card text-[11px] font-bold text-slate-300 flex items-center gap-1 active:scale-95 transition cursor-pointer">
+                                <i data-lucide="mic" id="voiceOverviewIcon" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span id="voiceOverviewLabel">Coach Vocal: OFF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="font-display font-black italic uppercase text-2xl sm:text-3xl tracking-wide text-white leading-none">
+                            Routine Mobilité Hanche & Genoux Hauts
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1.5">
+                            Débloque le psoas, active les fléchisseurs et gagne en fréquence d'appui pour descendre sous <strong class="text-white">7"20</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Boutons principaux optimisés pouce iPhone -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="startWorkoutAt(0)"
+                            class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-sprint to-orange-600 text-white font-extrabold text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-sprint/30 animate-pulse-glow active:scale-[0.98] transition cursor-pointer">
+                            <i data-lucide="play" class="w-5 h-5 fill-white"></i>
+                            Lancer la séance (15:00)
+                        </button>
+                        <button onclick="openQuickValidateModal()"
+                            class="w-full py-3.5 px-4 rounded-2xl glass-card border-emeraldTrack/40 text-emeraldTrack font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            Valider séance faite (+150 XP)
+                        </button>
+                    </div>
+
+                    <!-- Aperçu rapide des 7 exercices cliquables -->
+                    <div class="space-y-2 pt-1">
+                        <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                            <span>Enchaînement (touche un exo pour démarrer)</span>
+                            <span class="font-mono">15:00</span>
+                        </div>
+                        <div id="overviewExerciseList" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- VUE 2 : LECTEUR ACTIF AVEC SILHOUETTE SVG ANIMÉE -->
+                <div id="timerPlayerView" class="hidden space-y-4">
+                    <!-- Top Bar Lecteur -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="playerPhasePill" class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-sprint/20 text-sprint border border-sprint/35">
+                                Phase 1 / 4
+                            </span>
+                            <span id="playerProgressText" class="font-mono text-xs font-bold text-slate-300 tabular-nums">
+                                Exo 1/7 · Reste 15:00
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="toggleVoiceCoach()" id="voicePlayerBtn" title="Coach Vocal FR"
+                                    class="p-2 rounded-xl glass-card text-slate-300 active:scale-95 transition cursor-pointer">
+                                    <i data-lucide="mic" id="voicePlayerIcon" class="w-4 h-4 text-slate-400"></i>
+                                </button>
+                                <button onclick="exitWorkoutPlayer()"
+                                    class="px-2.5 py-1.5 rounded-xl glass-card text-slate-300 text-xs font-bold flex items-center gap-1 active:scale-95 transition cursor-pointer">
+                                    <i data-lucide="x" class="w-3.5 h-3.5"></i> Quitter
+                                </button>
+                            </div>
+                        </div>
+                        <!-- 7 segments de progression -->
+                        <div id="playerSegmentsBar" class="grid grid-cols-7 gap-1.5"></div>
+                    </div>
+
+                    <!-- Zone Centrale : Chrono Anneau + Diagramme Biomécanique SVG -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center py-1">
+                        <!-- Anneau SVG Chrono -->
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="relative w-48 h-48 flex items-center justify-center">
+                                <svg class="w-full h-full" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" />
+                                    <circle id="timerRingCircle" class="progress-ring__circle" cx="60" cy="60" r="52"
+                                        fill="none" stroke="#FF5500" stroke-width="8" stroke-linecap="round"
+                                        stroke-dasharray="326.72" stroke-dashoffset="0" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center px-2 text-center">
+                                    <span id="liveCueBadge" class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-gold text-obsidian mb-1">
+                                        JAMBE GAUCHE
+                                    </span>
+                                    <span id="timerClockDisplay" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-tight text-white tabular-nums">
+                                        02:00
+                                    </span>
+                                    <span id="wakeLockIndicator" class="text-[10px] font-semibold text-emeraldTrack mt-1 flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emeraldTrack"></span> Écran actif
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Démonstration Biomécanique SVG Animée -->
+                        <div class="glass-card rounded-2xl p-3 flex flex-col items-center justify-center border border-white/10">
+                            <div id="exerciseSvgStage" class="w-full h-32 flex items-center justify-center">
+                                <!-- SVG injecté dynamiquement -->
+                            </div>
+                            <p id="timerIntervalHint" class="text-[11px] font-bold text-gold text-center mt-1">
+                                Alterne gauche / droite toutes les 30s
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Consignes & Repère Technique -->
+                    <div class="space-y-2">
+                        <div>
+                            <p id="playerPhaseTitle" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                Phase 1 : Déverrouillage de hanche
+                            </p>
+                            <h2 id="playerExerciseName" class="text-lg sm:text-xl font-extrabold text-white mt-0.5 leading-tight">
+                                1. 90/90 au sol
+                            </h2>
+                        </div>
+                        <div class="glass-card rounded-2xl p-3">
+                            <p id="playerExerciseInstruction" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emeraldTrack/10 border border-emeraldTrack/30 text-xs text-emerald-200">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldTrack shrink-0"></i>
+                            <span id="playerTechFocus"></span>
+                        </div>
+                    </div>
+
+                    <!-- Contrôles Tactiles (Préc. / -10s / Play-Pause / +10s / Suiv.) -->
+                    <div class="pt-2 border-t border-white/10 space-y-2">
+                        <div class="grid grid-cols-12 gap-2">
+                            <button onclick="prevExercise()" id="prevExoBtn"
+                                class="col-span-3 py-3.5 rounded-2xl glass-card text-slate-200 font-bold text-xs flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 active:scale-95 transition cursor-pointer">
+                                <i data-lucide="skip-back" class="w-4 h-4"></i>
+                                <span>Préc.</span>
+                            </button>
+
+                            <button onclick="toggleTimerPlayPause()" id="playPauseMainBtn"
+                                class="col-span-6 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-sprint to-orange-600 text-white font-extrabold text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-sprint/30 active:scale-95 transition cursor-pointer">
+                                <i data-lucide="pause" id="playPauseBtnIcon" class="w-5 h-5 fill-white"></i>
+                                <span id="playPauseBtnLabel">Pause</span>
+                            </button>
+
+                            <button onclick="skipExercise()" id="skipExoBtn"
+                                class="col-span-3 py-3.5 rounded-2xl glass-card text-slate-200 font-bold text-xs flex flex-col items-center justify-center gap-0.5 active:scale-95 transition cursor-pointer">
+                                <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                                <span id="skipExoLabel">Suiv.</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="adjustTimerSeconds(-10)"
+                                class="py-2 rounded-xl glass-card text-[11px] font-mono font-bold text-slate-300 active:scale-95 transition cursor-pointer">
+                                -10 sec
+                            </button>
+                            <button onclick="adjustTimerSeconds(10)"
+                                class="py-2 rounded-xl glass-card text-[11px] font-mono font-bold text-slate-300 active:scale-95 transition cursor-pointer">
+                                +10 sec
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VUE 3 : VALIDATION POST-SÉANCE + RESSENTI GENOUX (1-5) -->
+                <div id="timerCompletionView" class="hidden text-center py-2 space-y-4 animate-pop-in">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emeraldTrack to-emerald-700 flex items-center justify-center shadow-xl shadow-emeraldTrack/25">
+                        <i data-lucide="check-circle-2" class="w-9 h-9 text-white"></i>
+                    </div>
+
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-emeraldTrack/15 text-emeraldTrack border border-emeraldTrack/35 text-[11px] font-extrabold uppercase">
+                            15:00 terminées !
+                        </span>
+                        <h2 class="font-display font-black italic uppercase text-2xl sm:text-3xl text-white mt-1.5">
+                            Séance Complétée, Ismael !
+                        </h2>
+                        <p class="text-xs text-slate-300 mt-1">
+                            Valide pour incrémenter ton Strike et gagner <strong class="text-gold">+150 XP</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Sélecteur ressenti montée de genoux (1 à 5) -->
+                    <div class="glass-card rounded-2xl p-3 text-left space-y-2">
+                        <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block">
+                            Fluidité & hauteur des genoux aujourd'hui :
+                        </label>
+                        <div class="grid grid-cols-5 gap-1.5" id="feelingRatingGroup">
+                            <button type="button" onclick="selectFeelingRating(1)" data-rate="1" class="rate-btn py-2 rounded-xl glass-panel text-xs font-bold text-slate-300 border border-white/10 cursor-pointer">1 · Raide</button>
+                            <button type="button" onclick="selectFeelingRating(2)" data-rate="2" class="rate-btn py-2 rounded-xl glass-panel text-xs font-bold text-slate-300 border border-white/10 cursor-pointer">2 · Moyen</button>
+                            <button type="button" onclick="selectFeelingRating(3)" data-rate="3" class="rate-btn py-2 rounded-xl glass-panel text-xs font-bold text-slate-300 border border-white/10 cursor-pointer">3 · Bien</button>
+                            <button type="button" onclick="selectFeelingRating(4)" data-rate="4" class="rate-btn py-2 rounded-xl bg-emeraldTrack/20 text-emeraldTrack font-extrabold border border-emeraldTrack/50 cursor-pointer">4 · Fluide</button>
+                            <button type="button" onclick="selectFeelingRating(5)" data-rate="5" class="rate-btn py-2 rounded-xl glass-panel text-xs font-bold text-slate-300 border border-white/10 cursor-pointer">5 · Explosif</button>
+                        </div>
+                    </div>
+
+                    <div class="text-left space-y-1">
+                        <label for="sessionNoteInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            Note technique (optionnel)
+                        </label>
+                        <input type="text" id="sessionNoteInput" placeholder="Ex: Meilleure amplitude au mur jambe gauche..."
+                            class="w-full px-3.5 py-3 rounded-xl bg-obsidian border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-emeraldTrack">
+                    </div>
+
+                    <button onclick="validateCompletedWorkout()"
+                        class="w-full py-4 rounded-2xl bg-emeraldTrack text-obsidian font-extrabold text-sm uppercase tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-emeraldTrack/25 active:scale-[0.98] transition cursor-pointer">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                        Enregistrer & Gagner +150 XP
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ONGLET 2 : PROGRAMME COMPLET (4 PHASES & 7 EXOS + SCHÉMAS BIOMÉCANIQUES)   -->
+        <!-- ========================================================================= -->
+        <div id="tab-program" class="hidden space-y-3.5">
+            <div class="glass-panel rounded-3xl p-4">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-sprint">Protocole Quotidien · 15 Minutes</span>
+                <h2 class="font-display font-black italic uppercase text-2xl text-white mt-0.5">
+                    Les 4 Phases & 7 Exercices Clés
+                </h2>
+                <p class="text-xs text-slate-300 mt-1">
+                    Conçu pour corriger le manque de montée de genoux sur 60m : ouverture du psoas, contrôle moteur du bassin et vitesse de flexion de hanche.
+                </p>
+            </div>
+
+            <div id="fullProgramContainer" class="space-y-3.5"></div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ONGLET 3 : PERF & 60M (JOURNAL CHRONOS, COTATION FFA, GRAPHE & HEATMAP)   -->
+        <!-- ========================================================================= -->
+        <div id="tab-perf" class="hidden space-y-3.5">
+
+            <!-- Carte Objectif Chronométrique 7"85 -> 7"20 -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-gold">Progression 60m Salle</span>
+                        <h2 class="font-display font-black italic uppercase text-2xl text-white">Objectif Sub 7"20</h2>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Meilleur Chrono</span>
+                        <span id="best60mDisplay" class="font-mono text-2xl font-extrabold text-sprint tabular-nums">7"85</span>
+                    </div>
+                </div>
+
+                <!-- Échelle FFA (D2 -> R6 -> R3 -> R1/IR4) -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-[10px] font-mono font-bold text-slate-400">
+                        <span>7"85 (D2)</span>
+                        <span>7"60 (R6)</span>
+                        <span>7"40 (R3)</span>
+                        <span class="text-emeraldTrack font-extrabold">7"20 (R1/IR4)</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-obsidian rounded-full overflow-hidden border border-white/10 p-0.5">
+                        <div id="pr60mProgressBar" class="h-full bg-gradient-to-r from-sprint via-gold to-emeraldTrack rounded-full transition-all duration-500" style="width: 12%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-300 pt-0.5">
+                        <span id="ffaCotationBadge" class="font-bold text-gold">Cotation estimée : D2</span>
+                        <span id="speedMetricsBadge" class="font-mono text-slate-400">27.52 km/h · 7.64 m/s</span>
+                    </div>
+                </div>
+
+                <!-- Graphique SVG d'évolution des chronos 60m -->
+                <div class="glass-card rounded-2xl p-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-bold text-slate-300">Courbe des chronos (objectif ligne verte 7"20)</span>
+                    </div>
+                    <div id="pr60mChartContainer" class="w-full h-32"></div>
+                </div>
+
+                <!-- Formulaire d'ajout d'un chrono 60m (Compétition ou Entraînement) -->
+                <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-4 h-4 text-sprint"></i> Ajouter un chrono 60m
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="newTimeInput" class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Temps (ex: 7.48)</label>
+                            <input type="number" step="0.01" min="6.30" max="10.50" id="newTimeInput" placeholder="7.45"
+                                class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white font-mono focus:outline-none focus:border-sprint">
+                        </div>
+                        <div>
+                            <label for="newTimeContextInput" class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Lieu / Contexte</label>
+                            <input type="text" id="newTimeContextInput" placeholder="Meeting Clamart"
+                                class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-sprint">
+                        </div>
+                    </div>
+                    <button onclick="add60mRecord()"
+                        class="w-full py-3 rounded-xl bg-sprint text-white font-extrabold text-xs uppercase tracking-wide active:scale-[0.98] transition cursor-pointer">
+                        Enregistrer ce chrono 60m
+                    </button>
+                </div>
+
+                <!-- Historique des chronos 60m -->
+                <div id="pr60mHistoryList" class="space-y-2"></div>
+            </section>
+
+            <!-- Heatmap Assiduité 30 Derniers Jours (Style GitHub) -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldTrack">Régularité GitHub</span>
+                        <h3 class="text-base font-extrabold text-white">30 Derniers Jours</h3>
+                    </div>
+                    <span class="font-mono text-xs text-slate-300"><strong id="totalMinutesTrained" class="text-white">0</strong> min cumulées</span>
+                </div>
+                <div id="heatmap30Grid" class="grid grid-cols-10 gap-1.5"></div>
+                <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1">
+                    <span>Repos</span>
+                    <div class="flex items-center gap-1">
+                        <span class="w-3 h-3 rounded bg-white/5 border border-white/10"></span>
+                        <span class="w-3 h-3 rounded bg-emeraldTrack/35"></span>
+                        <span class="w-3 h-3 rounded bg-emeraldTrack/70"></span>
+                        <span class="w-3 h-3 rounded bg-emeraldTrack"></span>
+                    </div>
+                    <span>Séance 15m</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ONGLET 4 : BADGES, NIVEAUX XP & JOURNAL DES RESSENTIS                     -->
+        <!-- ========================================================================= -->
+        <div id="tab-badges" class="hidden space-y-3.5">
+
+            <!-- Carte Progression XP -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-gold flex items-center gap-1.5">
+                        <i data-lucide="trophy" class="w-4 h-4"></i> Échelle de Progression XP
+                    </span>
+                    <span id="xpBadgeText" class="font-mono text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-white/10 text-white tabular-nums">0 XP</span>
+                </div>
+
+                <div>
+                    <h2 id="levelTitle" class="font-display font-black italic uppercase text-2xl text-white">Niveau 1 · Départ</h2>
+                    <p id="levelCap" class="text-xs font-bold text-sprint mt-0.5">Palier actuel : 7"85</p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="w-full h-3.5 bg-obsidian rounded-full overflow-hidden border border-white/10 p-0.5">
+                        <div id="xpProgressBar" class="h-full bg-gradient-to-r from-sprint via-gold to-emeraldTrack rounded-full transition-all duration-500" style="width: 6%"></div>
+                    </div>
+                    <p id="nextLevelHint" class="text-[11px] text-slate-400 text-right">Prochain cap : 300 XP (7"60)</p>
+                </div>
+
+                <!-- Système Joker Gel de Strike -->
+                <div class="glass-card rounded-2xl p-3 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">❄️</span>
+                        <div>
+                            <p class="text-xs font-extrabold text-white">Protection Joker (<span id="jokerTabCount">0</span>/2)</p>
+                            <p class="text-[11px] text-slate-400">Gagne 1 Joker tous les 7 jours de Strike consécutifs.</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-extrabold uppercase px-2 py-1 rounded-lg bg-cyanPulse/15 text-cyanPulse border border-cyanPulse/30 shrink-0">
+                        Auto-actif
+                    </span>
+                </div>
+            </section>
+
+            <!-- Grille des 10 Badges Athlétiques -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                        <i data-lucide="medal" class="w-4 h-4 text-gold"></i> 10 Badges Sprint & Mobilité
+                    </h3>
+                    <span id="unlockedBadgesCount" class="font-mono text-xs font-bold text-gold">0 / 10</span>
+                </div>
+                <div id="badgesGrid" class="grid grid-cols-2 gap-2.5"></div>
+            </section>
+
+            <!-- Journal des ressentis post-séance -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                    <i data-lucide="notebook-pen" class="w-4 h-4 text-sprint"></i> Carnet de Sensations Genoux
+                </h3>
+                <div id="notesHistoryList" class="space-y-2"></div>
+            </section>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ONGLET 5 : RÉGLAGES, iPHONE 14 PRO & DÉPLOIEMENT GITHUB PAGES             -->
+        <!-- ========================================================================= -->
+        <div id="tab-settings" class="hidden space-y-3.5">
+
+            <!-- Configuration Objectif Meeting (Clamart / LIFA) -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-cyanPulse flex items-center gap-1.5">
+                    <i data-lucide="flag" class="w-4 h-4"></i> Prochain Meeting & Objectif
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="raceNameInput" class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Nom de la compétition</label>
+                        <input type="text" id="raceNameInput" value="Meeting de Clamart"
+                            class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-cyanPulse">
+                    </div>
+                    <div>
+                        <label for="raceDateInput" class="text-[10px] font-bold uppercase text-slate-400 block mb-1">Date de la course</label>
+                        <input type="date" id="raceDateInput"
+                            class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-cyanPulse">
+                    </div>
+                </div>
+                <button onclick="saveRaceSettings()"
+                    class="w-full py-3 rounded-xl bg-cyanPulse/20 text-cyanPulse border border-cyanPulse/40 font-extrabold text-xs uppercase tracking-wide active:scale-[0.98] transition cursor-pointer">
+                    Mettre à jour l'objectif
+                </button>
+            </section>
+
+            <!-- Guide Installation iPhone 14 Pro -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 border border-sprint/35 space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sprint to-gold flex items-center justify-center text-obsidian font-display font-black italic text-base shrink-0">
+                        iOS
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-white">Installer sur iPhone 14 Pro</h3>
+                        <p id="standaloneStatusText" class="text-[11px] text-slate-300">Dynamic Island & Plein écran natif</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-3.5 space-y-2 text-xs text-slate-200">
+                    <p><strong>1.</strong> Ouvre ton lien GitHub Pages (<code class="text-gold">ton-pseudo.github.io</code>) dans <strong>Safari</strong>.</p>
+                    <p><strong>2.</strong> Touche l'icône <strong>Partager</strong> en bas <i data-lucide="share" class="w-3.5 h-3.5 inline text-sky-400"></i>.</p>
+                    <p><strong>3.</strong> Choisis <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>. L'icône dorée <strong>7"20</strong> s'ajoute à ton menu !</p>
+                </div>
+            </section>
+
+            <!-- Déploiement GitHub Pages (1 seul fichier index.html) -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                        <i data-lucide="github" class="w-4 h-4 text-white"></i> Hébergement GitHub Pages
+                    </h3>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emeraldTrack/15 text-emeraldTrack border border-emeraldTrack/30">
+                        100% Autonome (1 fichier)
+                    </span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Ce fichier contient tout (HTML, CSS, JS, icônes PWA, Service Worker offline). Dépose-le simplement à la racine de ton dépôt GitHub sous le nom <code class="text-gold font-mono">index.html</code> et active <strong>Settings → Pages</strong>.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button onclick="downloadIndexHtml()"
+                        class="py-3.5 px-4 rounded-xl bg-white text-obsidian font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i> Télécharger index.html
+                    </button>
+                    <button onclick="shareAppUrl()"
+                        class="py-3.5 px-4 rounded-xl glass-card text-white font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
+                        <i data-lucide="share-2" class="w-4 h-4 text-sprint"></i> Partager le lien
+                    </button>
+                </div>
+            </section>
+
+            <!-- Sauvegarde JSON & Zone de Maintenance -->
+            <section class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <i data-lucide="database" class="w-4 h-4 text-emeraldTrack"></i> Sauvegarde & Restauration
+                </h3>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="exportBackupJson()"
+                        class="py-3 px-2 rounded-xl glass-card text-emeraldTrack text-[11px] font-extrabold flex flex-col items-center justify-center gap-1 active:scale-95 transition cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i> Export JSON
+                    </button>
+                    <button onclick="copyBackupJsonToClipboard()"
+                        class="py-3 px-2 rounded-xl glass-card text-cyanPulse text-[11px] font-extrabold flex flex-col items-center justify-center gap-1 active:scale-95 transition cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i> Copier JSON
+                    </button>
+                    <label class="py-3 px-2 rounded-xl glass-card text-gold text-[11px] font-extrabold flex flex-col items-center justify-center gap-1 active:scale-95 transition cursor-pointer">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Import JSON
+                        <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden">
+                    </label>
+                </div>
+
+                <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                    <button onclick="simulateExtraStreakDay()"
+                        class="py-2.5 px-3 rounded-xl glass-card text-slate-300 text-[11px] font-bold active:scale-95 transition cursor-pointer">
+                        +1 jour test
+                    </button>
+                    <button onclick="triggerResetConfirmation()" id="resetTriggerBtn"
+                        class="py-2.5 px-3 rounded-xl bg-red-500/15 text-red-400 border border-red-500/35 text-[11px] font-extrabold active:scale-95 transition cursor-pointer">
+                        Réinitialiser tout
+                    </button>
+                </div>
+
+                <p id="settingsFeedbackMsg" class="text-xs text-emeraldTrack font-bold hidden text-center"></p>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ==================== BARRE DE NAVIGATION INFÉRIEURE NATIVE iOS (5 ONGLETS) ==================== -->
+    <nav aria-label="Navigation principale"
+        class="fixed bottom-0 inset-x-0 z-40 bg-obsidian/92 backdrop-blur-xl border-t border-white/10 ios-tabbar-safe pt-1.5">
+        <div class="max-w-3xl mx-auto grid grid-cols-5 gap-0.5">
+            <button onclick="switchTab('session')" id="navBtn-session"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-sprint transition active:scale-95 cursor-pointer">
+                <i data-lucide="timer" class="w-5 h-5"></i>
+                <span class="text-[10px] font-extrabold mt-0.5">Séance</span>
+            </button>
+
+            <button onclick="switchTab('program')" id="navBtn-program"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition active:scale-95 cursor-pointer">
+                <i data-lucide="dumbbell" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold mt-0.5">Exos</span>
+            </button>
+
+            <button onclick="switchTab('perf')" id="navBtn-perf"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition active:scale-95 cursor-pointer">
+                <i data-lucide="trending-down" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold mt-0.5">60m & Perf</span>
+            </button>
+
+            <button onclick="switchTab('badges')" id="navBtn-badges"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition active:scale-95 cursor-pointer">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold mt-0.5">Badges</span>
+            </button>
+
+            <button onclick="switchTab('settings')" id="navBtn-settings"
+                class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition active:scale-95 cursor-pointer">
+                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                <span class="text-[10px] font-bold mt-0.5">iOS / Git</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== MODALE GUIDE INSTALLATION iPHONE ==================== -->
+    <div id="iosInstallModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+        <div class="glass-panel border-sprint/45 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl animate-pop-in mb-2">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-black italic uppercase text-xl text-white">Installer sur iPhone 14 Pro</h3>
+                <button onclick="closeIosInstallGuide()" class="p-1.5 text-slate-400 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="glass-card rounded-2xl p-4 space-y-3 text-xs sm:text-sm text-white">
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="share" class="w-4 h-4"></i>
+                    </span>
+                    <span>1. Touche le bouton <strong>Partager</strong> en bas de Safari.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-7 h-7 rounded-xl bg-sprint/20 text-sprint flex items-center justify-center shrink-0">
+                        <i data-lucide="plus-square" class="w-4 h-4"></i>
+                    </span>
+                    <span>2. Sélectionne <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>.</span>
+                </div>
+            </div>
+            <button onclick="closeIosInstallGuide()"
+                class="w-full py-3.5 rounded-2xl bg-sprint text-white font-extrabold text-xs uppercase tracking-wide cursor-pointer">
+                Compris
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE VALIDATION RAPIDE ==================== -->
+    <div id="quickValidateModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl animate-pop-in mb-2">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white">Valider la séance du jour (+150 XP)</h3>
+                <button onclick="closeQuickValidateModal()" class="text-slate-400 hover:text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-300">
+                Tu as réalisé tes 15 minutes de mobilité ? Enregistre ta séance pour conserver ton Strike.
+            </p>
+            <input type="text" id="quickNoteInput" placeholder="Note rapide (optionnel)..."
+                class="w-full px-3.5 py-3 rounded-xl bg-obsidian border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-emeraldTrack">
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="closeQuickValidateModal()" class="py-3 rounded-xl glass-card text-slate-300 text-xs font-bold cursor-pointer">
+                    Annuler
+                </button>
+                <button onclick="confirmQuickValidate()" class="py-3 rounded-xl bg-emeraldTrack text-obsidian text-xs font-extrabold uppercase cursor-pointer">
+                    Valider (+150 XP)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE CÉLÉBRATION BADGE ==================== -->
+    <div id="badgeCelebrationModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border-gold/50 rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl animate-pop-in">
+            <div id="celebrationIcon" class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-gold to-sprint flex items-center justify-center text-4xl shadow-lg shadow-gold/30">
+                🏆
+            </div>
+            <div>
+                <span class="text-[11px] font-black uppercase tracking-widest text-gold">Nouveau Badge Débloqué !</span>
+                <h3 id="celebrationTitle" class="font-display font-black italic uppercase text-2xl text-white mt-1">Flamme Allumée</h3>
+                <p id="celebrationDesc" class="text-xs sm:text-sm text-slate-300 mt-1">3 jours consécutifs de mobilité !</p>
+            </div>
+            <button onclick="closeBadgeModal()"
+                class="w-full py-3.5 rounded-2xl bg-gold text-obsidian font-extrabold text-xs uppercase tracking-wide cursor-pointer">
+                Continuer vers Sub 7"20
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT COMPLET : PWA, COACH VOCAL, BIOMÉCANIQUE & PERF ==================== -->
+    <script>
+        // ==================== 1. SERVICE WORKER OFFLINE INLINE (GITHUB PAGES) ====================
+        (function registerInlineServiceWorker() {
+            if (!('serviceWorker' in navigator)) return;
+            if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
+            try {
+                const swCode = `
+                    const CACHE_NAME = 'sub720-ismael-cache-v3';
+                    self.addEventListener('install', (e) => {
+                        self.skipWaiting();
+                        e.waitUntil(
+                            caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+                        );
+                    });
+                    self.addEventListener('activate', (e) => {
+                        e.waitUntil(self.clients.claim());
+                    });
+                    self.addEventListener('fetch', (e) => {
+                        if (e.request.method !== 'GET') return;
+                        e.respondWith(
+                            fetch(e.request)
+                                .then((res) => {
+                                    const clone = res.clone();
+                                    caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
+                                    return res;
+                                })
+                                .catch(() => caches.match(e.request))
+                        );
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            } catch (e) {}
+        })();
+
+        // ==================== 2. DIAGRAMMES BIOMÉCANIQUES SVG DES 7 EXERCICES ====================
+        function getExerciseBiomechSvg(id) {
+            const diagrams = {
+                1: `<svg viewBox="0 0 120 90" class="w-36 h-28">
+                        <line x1="15" y1="74" x2="105" y2="74" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="50" cy="30" r="6" fill="#FFB800"/>
+                        <line x1="50" y1="36" x2="50" y2="58" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+                        <g class="anim-9090">
+                            <polyline points="50,58 72,58 72,73" fill="none" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="50,58 28,64 22,73" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>`,
+                2: `<svg viewBox="0 0 120 90" class="w-36 h-28">
+                        <line x1="15" y1="76" x2="105" y2="76" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+                        <g class="anim-lunge">
+                            <circle cx="58" cy="24" r="6" fill="#FFB800"/>
+                            <line x1="58" y1="30" x2="56" y2="52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+                            <polyline points="56,52 78,52 78,75" fill="none" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="56,52 38,75 24,75" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M56 46 L68 46" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>`,
+                3: `<svg viewBox="0 0 120 90" class="w-36 h-28">
+                        <line x1="88" y1="12" x2="88" y2="78" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="20" y1="78" x2="100" y2="78" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                        <circle cx="58" cy="22" r="6" fill="#FFB800"/>
+                        <line x1="58" y1="28" x2="52" y2="54" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="56" y1="34" x2="87" y2="30" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="52" y1="54" x2="48" y2="77" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+                        <g class="anim-wall-knee">
+                            <polyline points="52,54 74,54 74,72" fill="none" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="74" y1="72" x2="81" y2="70" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </svg>`,
+                4: `<svg viewBox="0 0 120 90" class="w-36 h-28">
+                        <line x1="15" y1="76" x2="105" y2="76" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                        <circle cx="84" cy="46" r="5.5" fill="#FFB800"/>
+                        <line x1="58" y1="52" x2="80" y2="50" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="78" y1="50" x2="78" y2="75" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="58" y1="52" x2="56" y2="75" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                        <g class="anim-hydrant">
+                            <polyline points="58,52 44,44 38,58" fill="none" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>`,
+                5: `<svg viewBox="0 0 120 90" class="w-36 h-28">
+                        <line x1="15" y1="74" x2="105" y2="74" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                        <circle cx="42" cy="36" r="6" fill="#FFB800"/>
+                        <line x1="42" y1="42" x2="42" y2="68" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="42" y1="68" x2="88" y2="68" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+                        <g class="anim-seated-leg">
+                            <line x1="42" y1="68" x2="88" y2="68" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="88" y1="68" x2="88" y2="61" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </svg>`,
+                6: `<svg viewBox="0 0 120 90" class="w-36 h-28">
+                        <line x1="20" y1="78" x2="100" y2="78" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                        <circle cx="50" cy="20" r="6" fill="#FFB800"/>
+                        <line x1="50" y1="26" x2="50" y2="52" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="50" y1="52" x2="50" y2="77" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+                        <g class="anim-stand-knee">
+                            <polyline points="50,52 72,52 72,70" fill="none" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="72" y1="70" x2="79" y2="68" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </svg>`,
+                7: `<svg viewBox="0 0 120 90" class="w-36 h-28">
+                        <line x1="20" y1="78" x2="100" y2="78" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                        <circle cx="52" cy="18" r="6" fill="#FFB800"/>
+                        <line x1="52" y1="24" x2="50" y2="50" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+                        <g class="anim-askip-l">
+                            <polyline points="50,50 72,50 72,68" fill="none" stroke="#FF5500" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <g class="anim-askip-r">
+                            <line x1="50" y1="50" x2="46" y2="76" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                    </svg>`
+            };
+            return diagrams[id] || diagrams[1];
+        }
+
+        // ==================== 3. DONNÉES DU PROGRAMME (4 PHASES & 7 EXOS = 900s) ====================
+        const EXERCISES = [
+            {
+                id: 1,
+                phase: 1,
+                phaseTitle: "Déverrouillage & Ouverture de Hanche",
+                phaseDuration: "4 min",
+                name: "90/90 au sol",
+                duration: 120,
+                cueType: "every30",
+                muscles: "Rotateurs internes & externes de hanche",
+                tempo: "Lent & contrôlé · Rotation 30s par côté",
+                intervalHint: "Pivote gauche / droite toutes les 30s",
+                instruction: "Assis jambes fléchies à 90°, fais pivoter lentement les deux genoux d'un côté puis de l'autre sans décoller excessivement le bassin.",
+                techFocus: "Ne décolle pas le bassin · Bas du dos neutre"
+            },
+            {
+                id: 2,
+                phase: 1,
+                phaseTitle: "Déverrouillage & Ouverture de Hanche",
+                phaseDuration: "4 min",
+                name: "Fente basse avec extension de hanche",
+                duration: 120,
+                cueType: "fente30_60_90",
+                muscles: "Psoas-iliaque & droit fémoral",
+                tempo: "2 × 30s par jambe (changement à 60s)",
+                intervalHint: "Jambe Gauche (0-60s) · Jambe Droite (60-120s)",
+                instruction: "Genou arrière au sol, rétroverse le bassin (engage fort les fessiers) et avance doucement le bassin vers l'avant.",
+                techFocus: "Ne cambre pas les lombaires · Fessier arrière contracté"
+            },
+            {
+                id: 3,
+                phase: 2,
+                phaseTitle: "Mobilité Active & Contrôle du Genou",
+                phaseDuration: "5 min",
+                name: "Montées de genoux lentes contre un mur",
+                duration: 120,
+                cueType: "half60",
+                muscles: "Fléchisseurs profonds & contrôle pelvien",
+                tempo: "2s montée · 1s pause haute · 2s descente",
+                intervalHint: "60s Jambe Gauche · 60s Jambe Droite",
+                instruction: "Mains au mur (buste incliné sprint), ramène un genou vers la poitrine en 2s, marque 1s en haut sans arrondir le bas du dos.",
+                techFocus: "Pied flex (dorsiflexion) · Aucune rétroversion lombaire"
+            },
+            {
+                id: 4,
+                phase: 2,
+                phaseTitle: "Mobilité Active & Contrôle du Genou",
+                phaseDuration: "5 min",
+                name: "Cercles de hanche à quatre pattes",
+                duration: 180,
+                cueType: "half90",
+                muscles: "Moyen fessier, capsule articulaire & psoas",
+                tempo: "Cercles amples lents · 90s par côté",
+                intervalHint: "90s Jambe Gauche · 90s Jambe Droite",
+                instruction: "À quatre pattes, lève le genou sur le côté (fire hydrant) puis ramène-le vers le coude et la poitrine avec contrôle.",
+                techFocus: "Abdos gainés · Ne vrille pas le bassin pour tricher"
+            },
+            {
+                id: 5,
+                phase: 3,
+                phaseTitle: "Renforcement Actif des Fléchisseurs",
+                phaseDuration: "4 min",
+                name: "Flexion de hanche assis jambe tendue",
+                duration: 120,
+                cueType: "half60",
+                muscles: "Psoas-iliaque & quadriceps proximal",
+                tempo: "3 séries de 10 reps · Maintien 2s en haut",
+                intervalHint: "60s Jambe Gauche · 60s Jambe Droite",
+                instruction: "Assis jambes tendues devant toi, lève une jambe tendue à la force de la hanche, tiens 2 secondes en haut puis contrôle.",
+                techFocus: "Pied flex · Buste droit sans pencher en arrière"
+            },
+            {
+                id: 6,
+                phase: 3,
+                phaseTitle: "Renforcement Actif des Fléchisseurs",
+                phaseDuration: "4 min",
+                name: "Relevés de genoux debout actifs",
+                duration: 120,
+                cueType: "half60",
+                muscles: "Chaîne fléchisseur de hanche + gainage debout",
+                tempo: "Tirage explosif vers le haut · Descente freinée",
+                intervalHint: "60s Jambe Gauche · 60s Jambe Droite",
+                instruction: "Debout, posture haute d'athlète, tire le genou haut et sec au-dessus de la hanche puis freine la descente.",
+                techFocus: "Jambe d'appui verrouillée · Pied flex"
+            },
+            {
+                id: 7,
+                phase: 4,
+                phaseTitle: "Transfert Rapide & Coordination",
+                phaseDuration: "2 min",
+                name: "A-March / A-Skip sur place",
+                duration: 120,
+                cueType: "interval15",
+                muscles: "Coordination neuromusculaire & rebond cheville",
+                tempo: "4 cycles de 15s rapide / 15s récup",
+                intervalHint: "Intervalles 15s ACTION / 15s RÉCUP",
+                instruction: "Enchaîne des séries de 15s de montées de genoux rythmées avec pied flex prêt à griffer le sol et bras actifs à 90°.",
+                techFocus: "Pied flex actif · Épaules et mâchoire relâchées"
+            }
+        ];
+
+        const LEVELS = [
+            { level: 1, minXp: 0, title: "Niveau 1 · Départ", cap: "Palier actuel : 7\"85" },
+            { level: 2, minXp: 300, title: "Niveau 2 · Mise en action", cap: "Palier débloqué : 7\"60" },
+            { level: 3, minXp: 750, title: "Niveau 3 · Vélocité", cap: "Palier débloqué : 7\"40" },
+            { level: 4, minXp: 1500, title: "Niveau 4 · Explosivité", cap: "Palier débloqué : 7\"20" },
+            { level: 5, minXp: 2500, title: "Niveau 5 · Sub 7\"20", cap: "Palier ultime : Sub 7\"20 (R1/IR4)" }
+        ];
+
+        const BADGES = [
+            { id: "first_spark", title: "Première Étincelle", desc: "Valide ta 1ère séance de 15 min", icon: "⚡", check: (s) => s.totalSessions >= 1 },
+            { id: "strike_3", title: "Strike 3 Jours", desc: "3 jours consécutifs sans relâche", icon: "🔥", check: (s) => s.bestStreak >= 3 },
+            { id: "iron_week", title: "Semaine de Fer", desc: "7 jours consécutifs (1er Joker gagné)", icon: "🛡️", check: (s) => s.bestStreak >= 7 },
+            { id: "machine_14", title: "Machine 14 Jours", desc: "14 jours consécutifs de mobilité", icon: "⚙️", check: (s) => s.bestStreak >= 14 },
+            { id: "unbeaten_30", title: "Mois Invaincu", desc: "30 jours consécutifs de discipline", icon: "👑", check: (s) => s.bestStreak >= 30 },
+            { id: "hip_specialist", title: "Spécialiste Hanche", desc: "10 séances complètes cumulées", icon: "🦵", check: (s) => s.totalSessions >= 10 },
+            { id: "time_hunter", title: "Chasseur de Chrono", desc: "Enregistre un chrono sous 7\"60", icon: "⏱️", check: (s) => getBest60mTime() < 7.60 },
+            { id: "r3_velocity", title: "Vélocité R3", desc: "Enregistre un chrono sous 7\"40", icon: "🚀", check: (s) => getBest60mTime() < 7.40 },
+            { id: "clamart_ready", title: "Prêt pour Clamart", desc: "Atteins 1 500 XP d'entraînement", icon: "🏟️", check: (s) => s.xp >= 1500 },
+            { id: "sub_720_mindset", title: "Sub 7\"20 Club", desc: "Passe sous la barre des 7\"20", icon: "🏆", check: (s) => getBest60mTime() < 7.20 }
+        ];
+
+        // ==================== 4. ÉTAT PERSISTANT & MIGRATION ====================
+        const STORAGE_KEY = "ismael_sub720_v3";
+
+        function defaultRaceDate() {
+            const d = new Date();
+            d.setDate(d.getDate() + 28);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        let state = {
+            streak: 0,
+            bestStreak: 0,
+            jokers: 0,
+            lastCompletedDate: null,
+            completedDates: [],
+            totalSessions: 0,
+            xp: 0,
+            soundEnabled: true,
+            voiceEnabled: false,
+            unlockedBadges: [],
+            notes: [],
+            records60m: [
+                { id: 1, time: 7.85, context: "Record officiel FFA (Base)", date: "2026-12-01", isOfficial: true }
+            ],
+            raceName: "Meeting de Clamart",
+            raceDate: defaultRaceDate(),
+            installBannerDismissed: false
+        };
+
+        function getDateStr(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function daysBetween(dateStrA, dateStrB) {
+            const a = new Date(dateStrA + "T00:00:00");
+            const b = new Date(dateStrB + "T00:00:00");
+            return Math.round((b - a) / 86400000);
+        }
+
+        function loadState() {
+            try {
+                // Migration depuis anciennes clés éventuelles
+                const legacyKeys = ["road_to_sub_720_ismael_ios_v1", "ismael_sub720_v2", "ismael_sub720_v1"];
+                let raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    for (const k of legacyKeys) {
+                        const old = localStorage.getItem(k);
+                        if (old) { raw = old; break; }
+                    }
+                }
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                }
+
+                // Vérification continuité du Strike & protection automatique par Joker
+                const today = getDateStr(0);
+                if (state.lastCompletedDate && state.lastCompletedDate !== today) {
+                    const gap = daysBetween(state.lastCompletedDate, today);
+                    if (gap === 2 && state.jokers > 0) {
+                        // 1 seul jour manqué -> Joker utilisé automatiquement pour sauver le Strike !
+                        state.jokers -= 1;
+                        state.lastCompletedDate = getDateStr(-1);
+                        saveState();
+                    } else if (gap > 1) {
+                        state.streak = 0;
+                        saveState();
+                    }
+                }
+            } catch (e) {
+                console.error("Erreur chargement état:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        // ==================== 5. PWA iOS, WAKE LOCK & SYNTHÉTISEUR AUDIO / VOCAL ====================
+        function checkIosStandalone() {
+            const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+            const banner = document.getElementById('iosInstallBanner');
+            const statusText = document.getElementById('standaloneStatusText');
+            if (isStandalone) {
+                banner.classList.add('hidden');
+                if (statusText) statusText.textContent = "Installée sur l'écran d'accueil · Mode Plein Écran actif";
+            } else if (!state.installBannerDismissed) {
+                banner.classList.remove('hidden');
+            }
+        }
+
+        function dismissInstallBanner() {
+            state.installBannerDismissed = true;
+            saveState();
+            document.getElementById('iosInstallBanner').classList.add('hidden');
+        }
+
+        function openIosInstallGuide() {
+            document.getElementById('iosInstallModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeIosInstallGuide() {
+            document.getElementById('iosInstallModal').classList.add('hidden');
+        }
+
+        // Wake Lock API pour garder l'iPhone 14 Pro allumé pendant les 15 minutes
+        let wakeLockSentinel = null;
+        async function requestWakeLock() {
+            if ('wakeLock' in navigator) {
+                try {
+                    wakeLockSentinel = await navigator.wakeLock.request('screen');
+                } catch (e) {}
+            }
+        }
+        async function releaseWakeLock() {
+            if (wakeLockSentinel) {
+                try { await wakeLockSentinel.release(); } catch (e) {}
+                wakeLockSentinel = null;
+            }
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && timerRunning) requestWakeLock();
+        });
+
+        // Audio Context Safari iOS
+        let audioCtx = null;
+        function unlockIosAudio() {
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+                if (audioCtx) {
+                    const buf = audioCtx.createBuffer(1, 1, 22050);
+                    const src = audioCtx.createBufferSource();
+                    src.buffer = buf;
+                    src.connect(audioCtx.destination);
+                    src.start(0);
+                }
+            } catch (e) {}
+        }
+
+        function playBeep(freq = 880, duration = 0.12, type = 'sine', delay = 0, vol = 0.18) {
+            if (!state.soundEnabled) return;
+            try {
+                unlockIosAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + delay + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+            } catch (e) {}
+        }
+
+        function speakCoach(text) {
+            if (!state.voiceEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'fr-FR';
+                utter.rate = 1.05;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function soundSideChange(voiceText = "Change de côté") {
+            playBeep(740, 0.1, 'sine', 0);
+            playBeep(987.77, 0.16, 'sine', 0.12);
+            speakCoach(voiceText);
+        }
+
+        function soundNextExercise(exoName = "") {
+            playBeep(587.33, 0.09, 'triangle', 0);
+            playBeep(739.99, 0.09, 'triangle', 0.11);
+            playBeep(880, 0.18, 'triangle', 0.22);
+            if (exoName) speakCoach(exoName);
+        }
+
+        function soundFinishFanfare() {
+            playBeep(523.25, 0.12, 'triangle', 0, 0.22);
+            playBeep(659.25, 0.12, 'triangle', 0.13, 0.22);
+            playBeep(783.99, 0.12, 'triangle', 0.26, 0.22);
+            playBeep(1046.5, 0.4, 'triangle', 0.39, 0.24);
+            speakCoach("Séance terminée. Bravo Ismael !");
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            saveState();
+            updateAudioVoiceUi();
+            if (state.soundEnabled) playBeep(880, 0.1, 'sine', 0);
+        }
+
+        function toggleVoiceCoach() {
+            state.voiceEnabled = !state.voiceEnabled;
+            saveState();
+            updateAudioVoiceUi();
+            if (state.voiceEnabled) speakCoach("Coach vocal activé");
+        }
+
+        function updateAudioVoiceUi() {
+            const sIcon = document.getElementById('soundIcon');
+            sIcon.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+            sIcon.className = state.soundEnabled ? 'w-4 h-4 text-emeraldTrack' : 'w-4 h-4 text-slate-500';
+
+            const vOvLabel = document.getElementById('voiceOverviewLabel');
+            const vOvIcon = document.getElementById('voiceOverviewIcon');
+            const vPlIcon = document.getElementById('voicePlayerIcon');
+            if (vOvLabel) vOvLabel.textContent = state.voiceEnabled ? "Coach Vocal: ON" : "Coach Vocal: OFF";
+            if (vOvIcon) vOvIcon.className = state.voiceEnabled ? "w-3.5 h-3.5 text-cyanPulse" : "w-3.5 h-3.5 text-slate-400";
+            if (vPlIcon) vPlIcon.className = state.voiceEnabled ? "w-4 h-4 text-cyanPulse" : "w-4 h-4 text-slate-400";
+            lucide.createIcons();
+        }
+
+        // ==================== 6. NAVIGATION 5 ONGLETS ====================
+        function switchTab(tabName) {
+            ['session', 'program', 'perf', 'badges', 'settings'].forEach(t => {
+                const panel = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`navBtn-${t}`);
+                if (t === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.classList.remove('text-slate-400');
+                    btn.classList.add('text-sprint');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.remove('text-sprint');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // ==================== 7. CHRONOMÈTRE GUIDÉ INTERACTIF ====================
+        let currentIdx = 0;
+        let secondsLeft = 120;
+        let timerRunning = false;
+        let timerHandle = null;
+        let selectedFeeling = 4;
+        const RING_CIRCUMFERENCE = 326.72;
+
+        function formatMMSS(sec) {
+            return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+        }
+
+        function getTotalRemainingSeconds() {
+            let total = secondsLeft;
+            for (let i = currentIdx + 1; i < EXERCISES.length; i++) total += EXERCISES[i].duration;
+            return total;
+        }
+
+        function startWorkoutAt(index) {
+            unlockIosAudio();
+            requestWakeLock();
+            currentIdx = index;
+            document.getElementById('timerOverviewView').classList.add('hidden');
+            document.getElementById('timerCompletionView').classList.add('hidden');
+            document.getElementById('timerPlayerView').classList.remove('hidden');
+            loadExerciseStep(currentIdx, true);
+        }
+
+        function loadExerciseStep(idx, autoStart = true) {
+            clearInterval(timerHandle);
+            timerRunning = false;
+
+            const ex = EXERCISES[idx];
+            secondsLeft = ex.duration;
+
+            document.getElementById('playerPhasePill').textContent = `Phase ${ex.phase} / 4`;
+            document.getElementById('playerPhaseTitle').textContent = `Phase ${ex.phase} : ${ex.phaseTitle}`;
+            document.getElementById('playerExerciseName').textContent = `${ex.id}. ${ex.name}`;
+            document.getElementById('playerExerciseInstruction').textContent = ex.instruction;
+            document.getElementById('playerTechFocus').textContent = ex.techFocus;
+            document.getElementById('timerIntervalHint').textContent = ex.intervalHint;
+            document.getElementById('exerciseSvgStage').innerHTML = getExerciseBiomechSvg(ex.id);
+
+            document.getElementById('prevExoBtn').disabled = idx === 0;
+            document.getElementById('skipExoLabel').textContent = idx === EXERCISES.length - 1 ? "Finir" : "Suiv.";
+
+            document.getElementById('playerSegmentsBar').innerHTML = EXERCISES.map((_, i) => {
+                let cls = "bg-white/10";
+                if (i < idx) cls = "bg-emeraldTrack";
+                else if (i === idx) cls = "bg-sprint animate-pulse";
+                return `<div class="h-1.5 rounded-full ${cls}"></div>`;
+            }).join('');
+
+            updateLiveCuePill();
+            updateTimerGraphics();
+            lucide.createIcons();
+
+            if (autoStart) {
+                soundNextExercise(ex.name);
+                resumeTimer();
+            } else {
+                syncPlayPauseBtn();
+            }
+        }
+
+        function updateLiveCuePill() {
+            const ex = EXERCISES[currentIdx];
+            const elapsed = ex.duration - secondsLeft;
+            const badge = document.getElementById('liveCueBadge');
+            let label = "JAMBE GAUCHE";
+            let style = "bg-gold text-obsidian";
+
+            if (ex.cueType === "every30") {
+                const block = Math.floor(elapsed / 30);
+                label = block % 2 === 0 ? "ROTATION GAUCHE" : "ROTATION DROITE";
+                style = block % 2 === 0 ? "bg-gold text-obsidian" : "bg-cyanPulse text-obsidian";
+            } else if (ex.cueType === "fente30_60_90" || ex.cueType === "half60") {
+                label = elapsed < 60 ? "JAMBE GAUCHE" : "JAMBE DROITE";
+                style = elapsed < 60 ? "bg-gold text-obsidian" : "bg-cyanPulse text-obsidian";
+            } else if (ex.cueType === "half90") {
+                label = elapsed < 90 ? "JAMBE GAUCHE" : "JAMBE DROITE";
+                style = elapsed < 90 ? "bg-gold text-obsidian" : "bg-cyanPulse text-obsidian";
+            } else if (ex.cueType === "interval15") {
+                const block = Math.floor(elapsed / 15);
+                const isWork = block % 2 === 0;
+                label = isWork ? "ACTION 15s · GENOUX" : "RÉCUP 15s · RELÂCHE";
+                style = isWork ? "bg-sprint text-white" : "bg-emeraldTrack text-obsidian";
+            }
+
+            badge.textContent = label;
+            badge.className = `text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1 ${style}`;
+        }
+
+        function resumeTimer() {
+            if (timerRunning) return;
+            unlockIosAudio();
+            requestWakeLock();
+            timerRunning = true;
+            syncPlayPauseBtn();
+
+            timerHandle = setInterval(() => {
+                if (secondsLeft > 0) {
+                    secondsLeft--;
+                    updateLiveCuePill();
+                    updateTimerGraphics();
+                    checkExerciseAudioCues();
+                } else {
+                    clearInterval(timerHandle);
+                    timerRunning = false;
+                    advanceToNextOrFinish();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerHandle);
+            timerRunning = false;
+            releaseWakeLock();
+            syncPlayPauseBtn();
+        }
+
+        function toggleTimerPlayPause() {
+            if (timerRunning) pauseTimer();
+            else resumeTimer();
+        }
+
+        function adjustTimerSeconds(delta) {
+            const ex = EXERCISES[currentIdx];
+            secondsLeft = Math.max(1, Math.min(ex.duration, secondsLeft + delta));
+            updateLiveCuePill();
+            updateTimerGraphics();
+        }
+
+        function syncPlayPauseBtn() {
+            const icon = document.getElementById('playPauseBtnIcon');
+            const label = document.getElementById('playPauseBtnLabel');
+            icon.setAttribute('data-lucide', timerRunning ? 'pause' : 'play');
+            label.textContent = timerRunning ? "Pause" : "Reprendre";
+            lucide.createIcons();
+        }
+
+        function updateTimerGraphics() {
+            const ex = EXERCISES[currentIdx];
+            document.getElementById('timerClockDisplay').textContent = formatMMSS(secondsLeft);
+            document.getElementById('playerProgressText').textContent = `Exo ${currentIdx + 1}/${EXERCISES.length} · Reste ${formatMMSS(getTotalRemainingSeconds())}`;
+
+            const ratio = secondsLeft / ex.duration;
+            const offset = RING_CIRCUMFERENCE * (1 - ratio);
+            const ring = document.getElementById('timerRingCircle');
+            ring.style.strokeDashoffset = offset;
+            ring.setAttribute('stroke', secondsLeft <= 10 ? '#FFB800' : '#FF5500');
+        }
+
+        function checkExerciseAudioCues() {
+            const ex = EXERCISES[currentIdx];
+            if (secondsLeft <= 0) return;
+
+            if (ex.cueType === "every30" && [90, 60, 30].includes(secondsLeft)) {
+                soundSideChange("Pivote de côté");
+            } else if (ex.cueType === "fente30_60_90") {
+                if (secondsLeft === 60) soundSideChange("Change de jambe, jambe droite");
+                else if (secondsLeft === 90 || secondsLeft === 30) playBeep(740, 0.1, 'sine', 0);
+            } else if (ex.cueType === "half60" && secondsLeft === 60) {
+                soundSideChange("Change de jambe, jambe droite");
+            } else if (ex.cueType === "half90" && secondsLeft === 90) {
+                soundSideChange("Change de jambe, jambe droite");
+            } else if (ex.cueType === "interval15" && secondsLeft % 15 === 0) {
+                const isWork = ((ex.duration - secondsLeft) / 15) % 2 === 0;
+                soundSideChange(isWork ? "Action rapide, genoux hauts" : "Récupération quinze secondes");
+            }
+
+            if (secondsLeft <= 3) playBeep(660, 0.08, 'triangle', 0);
+        }
+
+        function advanceToNextOrFinish() {
+            if (currentIdx < EXERCISES.length - 1) {
+                currentIdx++;
+                loadExerciseStep(currentIdx, true);
+            } else {
+                showCompletionScreen();
+            }
+        }
+
+        function prevExercise() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                loadExerciseStep(currentIdx, timerRunning);
+            }
+        }
+
+        function skipExercise() {
+            if (currentIdx < EXERCISES.length - 1) {
+                currentIdx++;
+                loadExerciseStep(currentIdx, timerRunning);
+            } else {
+                clearInterval(timerHandle);
+                timerRunning = false;
+                showCompletionScreen();
+            }
+        }
+
+        function exitWorkoutPlayer() {
+            clearInterval(timerHandle);
+            timerRunning = false;
+            releaseWakeLock();
+            document.getElementById('timerPlayerView').classList.add('hidden');
+            document.getElementById('timerOverviewView').classList.remove('hidden');
+        }
+
+        function showCompletionScreen() {
+            releaseWakeLock();
+            soundFinishFanfare();
+            launchConfetti();
+            document.getElementById('timerPlayerView').classList.add('hidden');
+            document.getElementById('timerCompletionView').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function selectFeelingRating(val) {
+            selectedFeeling = val;
+            document.querySelectorAll('.rate-btn').forEach(btn => {
+                const r = Number(btn.getAttribute('data-rate'));
+                if (r === val) {
+                    btn.className = "rate-btn py-2 rounded-xl bg-emeraldTrack/25 text-emeraldTrack font-extrabold border border-emeraldTrack/60 cursor-pointer";
+                } else {
+                    btn.className = "rate-btn py-2 rounded-xl glass-panel text-xs font-bold text-slate-300 border border-white/10 cursor-pointer";
+                }
+            });
+        }
+
+        // ==================== 8. VALIDATION SÉANCE, JOKERS & BADGES ====================
+        let badgeQueue = [];
+
+        function completeDailyWorkout(noteText = "", feeling = 4) {
+            const today = getDateStr(0);
+            const yesterday = getDateStr(-1);
+
+            if (state.lastCompletedDate !== today) {
+                if (state.lastCompletedDate === yesterday) state.streak += 1;
+                else state.streak = 1;
+
+                state.lastCompletedDate = today;
+                if (!state.completedDates.includes(today)) state.completedDates.push(today);
+                if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+                // Attribution d'un Joker Gel tous les 7 jours consécutifs (max 2)
+                if (state.streak > 0 && state.streak % 7 === 0 && state.jokers < 2) {
+                    state.jokers += 1;
+                }
+            }
+
+            state.totalSessions += 1;
+            state.xp += 150;
+
+            state.notes.unshift({
+                date: today,
+                feeling: feeling,
+                text: noteText && noteText.trim() ? noteText.trim() : `Séance 15 min validée (Fluidité ${feeling}/5)`
+            });
+
+            checkAndUnlockBadges();
+            saveState();
+            renderAll();
+            launchConfetti();
+        }
+
+        function checkAndUnlockBadges() {
+            BADGES.forEach(b => {
+                if (!state.unlockedBadges.includes(b.id) && b.check(state)) {
+                    state.unlockedBadges.push(b.id);
+                    badgeQueue.push(b);
+                }
+            });
+            if (badgeQueue.length > 0) showNextBadgePopup();
+        }
+
+        function validateCompletedWorkout() {
+            const noteVal = document.getElementById('sessionNoteInput').value;
+            document.getElementById('sessionNoteInput').value = "";
+            completeDailyWorkout(noteVal, selectedFeeling);
+            document.getElementById('timerCompletionView').classList.add('hidden');
+            document.getElementById('timerOverviewView').classList.remove('hidden');
+        }
+
+        function showNextBadgePopup() {
+            if (badgeQueue.length === 0) return;
+            const b = badgeQueue.shift();
+            document.getElementById('celebrationIcon').textContent = b.icon;
+            document.getElementById('celebrationTitle').textContent = b.title;
+            document.getElementById('celebrationDesc').textContent = b.desc;
+            document.getElementById('badgeCelebrationModal').classList.remove('hidden');
+            soundFinishFanfare();
+        }
+
+        function closeBadgeModal() {
+            document.getElementById('badgeCelebrationModal').classList.add('hidden');
+            if (badgeQueue.length > 0) setTimeout(showNextBadgePopup, 250);
+        }
+
+        function openQuickValidateModal() {
+            unlockIosAudio();
+            document.getElementById('quickValidateModal').classList.remove('hidden');
+        }
+
+        function closeQuickValidateModal() {
+            document.getElementById('quickValidateModal').classList.add('hidden');
+        }
+
+        function confirmQuickValidate() {
+            const note = document.getElementById('quickNoteInput').value;
+            document.getElementById('quickNoteInput').value = "";
+            closeQuickValidateModal();
+            completeDailyWorkout(note, 4);
+        }
+
+        // ==================== 9. JOURNAL CHRONOS 60M & COTATION FFA ====================
+        function getBest60mTime() {
+            if (!state.records60m || state.records60m.length === 0) return 7.85;
+            return Math.min(...state.records60m.map(r => r.time));
+        }
+
+        function estimateFfaLevel(t) {
+            if (t <= 6.75) return "National 1 (N1)";
+            if (t <= 6.94) return "National 4 (N4)";
+            if (t <= 6.98) return "Interrégional 1 (IR1)";
+            if (t <= 7.15) return "Interrégional 4 (IR4)";
+            if (t <= 7.20) return "Régional 1 (R1) — Objectif atteint !";
+            if (t <= 7.30) return "Régional 2 (R2)";
+            if (t <= 7.40) return "Régional 3 (R3)";
+            if (t <= 7.50) return "Régional 4 (R4)";
+            if (t <= 7.60) return "Régional 6 (R6)";
+            if (t <= 7.65) return "Départemental 1 (D1)";
+            if (t <= 7.85) return "Départemental 2 (D2)";
+            return "Départemental (D3-D8)";
+        }
+
+        function add60mRecord() {
+            const rawTime = parseFloat(document.getElementById('newTimeInput').value);
+            const ctx = document.getElementById('newTimeContextInput').value.trim() || "Test piste / Entraînement";
+            if (isNaN(rawTime) || rawTime < 6.30 || rawTime > 10.50) return;
+
+            const prevBest = getBest60mTime();
+            state.records60m.unshift({
+                id: Date.now(),
+                time: Number(rawTime.toFixed(2)),
+                context: ctx,
+                date: getDateStr(0),
+                isOfficial: false
+            });
+
+            document.getElementById('newTimeInput').value = "";
+            document.getElementById('newTimeContextInput').value = "";
+
+            if (rawTime < prevBest) {
+                state.xp += 200; // Bonus Record Personnel !
+                launchConfetti();
+                soundFinishFanfare();
+            }
+
+            checkAndUnlockBadges();
+            saveState();
+            renderAll();
+        }
+
+        function delete60mRecord(id) {
+            if (state.records60m.length <= 1) return;
+            state.records60m = state.records60m.filter(r => r.id !== id);
+            saveState();
+            renderAll();
+        }
+
+        function render60mSection() {
+            const best = getBest60mTime();
+            const formattedBest = best.toFixed(2).replace('.', '"');
+            document.getElementById('best60mDisplay').textContent = formattedBest;
+
+            // Progression de 7.85 (0%) à 7.20 (100%)
+            const pct = Math.min(100, Math.max(8, Math.round(((7.85 - best) / (7.85 - 7.20)) * 100)));
+            document.getElementById('pr60mProgressBar').style.width = `${pct}%`;
+
+            const speedMs = (60 / best).toFixed(2);
+            const speedKmh = ((60 / best) * 3.6).toFixed(2);
+            document.getElementById('ffaCotationBadge').textContent = `Cotation FFA : ${estimateFfaLevel(best)}`;
+            document.getElementById('speedMetricsBadge').textContent = `${speedKmh} km/h · ${speedMs} m/s`;
+
+            // Graphe SVG de progression
+            const chartEl = document.getElementById('pr60mChartContainer');
+            const ordered = [...state.records60m].reverse().slice(-8);
+            const w = 320, h = 115, padX = 24, padY = 18;
+            const minT = Math.min(7.15, ...ordered.map(r => r.time)) - 0.05;
+            const maxT = Math.max(7.90, ...ordered.map(r => r.time)) + 0.05;
+
+            const getY = (t) => padY + ((t - minT) / (maxT - minT)) * (h - padY * 2);
+            const goalY = getY(7.20);
+
+            let points = ordered.map((r, i) => {
+                const x = ordered.length === 1 ? w / 2 : padX + (i / (ordered.length - 1)) * (w - padX * 2);
+                const y = getY(r.time);
+                return { x, y, t: r.time };
+            });
+
+            const polyPoints = points.map(p => `${p.x},${p.y}`).join(' ');
+            chartEl.innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+                    <line x1="${padX}" y1="${goalY}" x2="${w - padX}" y2="${goalY}" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <text x="${w - padX}" y="${goalY - 4}" fill="#10B981" font-size="9" font-family="JetBrains Mono" text-anchor="end" font-weight="bold">7"20</text>
+                    ${points.length > 1 ? `<polyline fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}"/>` : ''}
+                    ${points.map(p => `
+                        <circle cx="${p.x}" cy="${p.y}" r="4" fill="#FFB800" stroke="#07080B" stroke-width="1.5"/>
+                        <text x="${p.x}" y="${p.y - 7}" fill="#F8FAFC" font-size="9" font-family="JetBrains Mono" text-anchor="middle" font-weight="bold">${p.t.toFixed(2).replace('.', '"')}</text>
+                    `).join('')}
+                </svg>
+            `;
+
+            // Liste des chronos enregistrés
+            const listEl = document.getElementById('pr60mHistoryList');
+            listEl.innerHTML = state.records60m.map(r => `
+                <div class="p-3 rounded-xl glass-card flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="font-mono text-base font-extrabold ${r.time < 7.20 ? 'text-emeraldTrack' : 'text-white'} tabular-nums">
+                            ${r.time.toFixed(2).replace('.', '"')}
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-200 truncate">${escapeHtml(r.context)}</p>
+                            <p class="text-[10px] font-mono text-slate-400">${r.date}</p>
+                        </div>
+                    </div>
+                    ${!r.isOfficial ? `
+                        <button onclick="delete60mRecord(${r.id})" aria-label="Supprimer" class="p-1.5 text-slate-500 hover:text-red-400 cursor-pointer">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    ` : '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 text-slate-300">Base FFA</span>'}
+                </div>
+            `).join('');
+        }
+
+        // ==================== 10. RENDU GLOBAL DE L'INTERFACE ====================
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function renderAll() {
+            const today = getDateStr(0);
+            const doneToday = state.lastCompletedDate === today;
+
+            // Strike & Jokers
+            document.getElementById('headerStreakValue').textContent = state.streak;
+            document.getElementById('heroStreakValue').textContent = state.streak;
+            document.getElementById('heroStreakUnit').textContent = state.streak > 1 ? "jours de Strike" : "jour de Strike";
+            document.getElementById('heroJokerCount').textContent = state.jokers;
+            document.getElementById('jokerTabCount').textContent = state.jokers;
+            document.getElementById('totalMinutesTrained').textContent = state.totalSessions * 15;
+
+            // Compte à rebours Meeting
+            const diffDays = Math.max(0, daysBetween(today, state.raceDate || defaultRaceDate()));
+            document.getElementById('headerRaceCountdown').textContent = `J-${diffDays}`;
+            document.getElementById('heroRaceLabel').textContent = `${state.raceName} · J-${diffDays}`;
+            document.getElementById('raceNameInput').value = state.raceName;
+            document.getElementById('raceDateInput').value = state.raceDate;
+
+            // Statut du jour
+            const statusPill = document.getElementById('dailyStatusPill');
+            if (doneToday) {
+                statusPill.className = "px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-emeraldTrack/15 text-emeraldTrack border border-emeraldTrack/40 flex items-center gap-1";
+                statusPill.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Fait`;
+            } else {
+                statusPill.className = "px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-gold/15 text-gold border border-gold/40 flex items-center gap-1.5";
+                statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold animate-ping"></span> À faire`;
+            }
+
+            // Niveaux XP
+            let currentLvl = LEVELS[0], nextLvl = LEVELS[1];
+            for (let i = 0; i < LEVELS.length; i++) {
+                if (state.xp >= LEVELS[i].minXp) {
+                    currentLvl = LEVELS[i];
+                    nextLvl = LEVELS[i + 1] || null;
+                }
+            }
+            document.getElementById('heroLevelPill').textContent = `${currentLvl.cap.replace('Palier actuel : ', '').replace('Palier débloqué : ', '')} · ${state.xp} XP`;
+            document.getElementById('xpBadgeText').textContent = `${state.xp} XP`;
+            document.getElementById('levelTitle').textContent = currentLvl.title;
+            document.getElementById('levelCap').textContent = currentLvl.cap;
+
+            if (nextLvl) {
+                const pct = Math.min(100, Math.max(6, Math.round(((state.xp - currentLvl.minXp) / (nextLvl.minXp - currentLvl.minXp)) * 100)));
+                document.getElementById('xpProgressBar').style.width = `${pct}%`;
+                document.getElementById('nextLevelHint').textContent = `Prochain cap : ${nextLvl.minXp} XP (${nextLvl.cap})`;
+            } else {
+                document.getElementById('xpProgressBar').style.width = `100%`;
+                document.getElementById('nextLevelHint').textContent = `Cap maximal atteint !`;
+            }
+
+            renderWeekCalendar(today);
+            renderOverviewAndProgram();
+            render60mSection();
+            renderHeatmap30();
+            renderBadges();
+            renderNotesHistory();
+            lucide.createIcons();
+        }
+
+        function renderWeekCalendar(todayStr) {
+            const grid = document.getElementById('weekCalendarGrid');
+            const now = new Date();
+            const day = now.getDay();
+            const diffToMon = day === 0 ? -6 : 1 - day;
+            const monday = new Date(now);
+            monday.setDate(now.getDate() + diffToMon);
+            const labels = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+            let html = '';
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(monday);
+                d.setDate(monday.getDate() + i);
+                const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                const isToday = iso === todayStr;
+                const isDone = state.completedDates.includes(iso);
+
+                let style = "bg-obsidian/70 border-white/10 text-slate-500";
+                let content = `<span class="font-mono text-[11px] font-bold">${d.getDate()}</span>`;
+                if (isDone) {
+                    style = "bg-emeraldTrack/20 border-emeraldTrack/60 text-emeraldTrack";
+                    content = `<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>`;
+                } else if (isToday) {
+                    style = "bg-sprint/15 border-sprint text-white ring-1 ring-sprint/50";
+                }
+
+                html += `
+                    <div class="flex flex-col items-center py-1.5 px-1 rounded-xl border ${style}">
+                        <span class="text-[10px] font-black uppercase mb-0.5 ${isToday ? 'text-sprint' : ''}">${labels[i]}</span>
+                        <div class="h-4 flex items-center justify-center">${content}</div>
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderOverviewAndProgram() {
+            // Liste compacte dans l'onglet Séance
+            document.getElementById('overviewExerciseList').innerHTML = EXERCISES.map((ex, idx) => `
+                <button onclick="startWorkoutAt(${idx})"
+                    class="w-full text-left p-3 rounded-xl glass-card border border-white/5 active:border-sprint/50 flex items-center justify-between gap-2 transition cursor-pointer">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-6 h-6 rounded-lg bg-sprint/20 text-sprint font-mono font-extrabold text-xs flex items-center justify-center shrink-0">
+                            ${ex.id}
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-bold text-white truncate">${ex.name}</p>
+                            <p class="text-[10px] text-slate-400 truncate">Phase ${ex.phase} · ${ex.intervalHint}</p>
+                        </div>
+                    </div>
+                    <span class="font-mono text-xs font-bold text-slate-300 shrink-0">${formatMMSS(ex.duration)}</span>
+                </button>
+            `).join('');
+
+            // Programme complet détaillé dans l'onglet Exos
+            const grouped = {};
+            EXERCISES.forEach((ex, idx) => {
+                if (!grouped[ex.phase]) grouped[ex.phase] = { phase: ex.phase, title: ex.phaseTitle, duration: ex.phaseDuration, items: [] };
+                grouped[ex.phase].items.push({ ...ex, idx });
+            });
+
+            document.getElementById('fullProgramContainer').innerHTML = Object.values(grouped).map(g => `
+                <section class="glass-panel rounded-3xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-lg bg-sprint/20 text-sprint font-mono font-extrabold text-xs">Phase ${g.phase}</span>
+                            <h3 class="text-sm font-extrabold text-white">${g.title}</h3>
+                        </div>
+                        <span class="font-mono text-xs font-bold text-gold">${g.duration}</span>
+                    </div>
+                    <div class="space-y-3">
+                        ${g.items.map(item => `
+                            <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="text-sm font-extrabold text-white">${item.id}. ${item.name}</h4>
+                                    <span class="font-mono text-xs font-bold text-sprint">${formatMMSS(item.duration)}</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+                                    <div class="bg-obsidian/70 rounded-xl p-2 flex items-center justify-center">
+                                        ${getExerciseBiomechSvg(item.id)}
+                                    </div>
+                                    <div class="sm:col-span-2 space-y-1.5 text-xs">
+                                        <p class="text-slate-200 leading-relaxed">${item.instruction}</p>
+                                        <p class="text-[11px] text-cyanPulse"><strong>Cible :</strong> ${item.muscles}</p>
+                                        <p class="text-[11px] text-emeraldTrack"><strong>Vigilance :</strong> ${item.techFocus}</p>
+                                    </div>
+                                </div>
+                                <button onclick="switchTab('session'); startWorkoutAt(${item.idx});"
+                                    class="w-full py-2.5 rounded-xl bg-sprint/15 text-sprint border border-sprint/35 text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-1.5 active:scale-[0.98] transition cursor-pointer">
+                                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Lancer cet exercice
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `).join('');
+        }
+
+        function renderHeatmap30() {
+            const grid = document.getElementById('heatmap30Grid');
+            let html = '';
+            for (let i = 29; i >= 0; i--) {
+                const iso = getDateStr(-i);
+                const done = state.completedDates.includes(iso);
+                const cls = done ? "bg-emeraldTrack border-emeraldTrack/80 shadow-sm shadow-emeraldTrack/30" : "bg-white/5 border-white/10";
+                html += `<div title="${iso}" class="aspect-square rounded-md border ${cls}"></div>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderBadges() {
+            const grid = document.getElementById('badgesGrid');
+            let unlockedCount = 0;
+            grid.innerHTML = BADGES.map(b => {
+                const unlocked = state.unlockedBadges.includes(b.id) || b.check(state);
+                if (unlocked) unlockedCount++;
+                return `
+                    <div class="p-3 rounded-2xl border transition ${unlocked ? 'glass-card border-gold/50' : 'bg-obsidian/50 border-white/5 opacity-55'}">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-2xl ${unlocked ? '' : 'grayscale'}">${b.icon}</span>
+                            ${unlocked
+                                ? '<span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emeraldTrack/20 text-emeraldTrack">Acquis</span>'
+                                : '<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-white/5 text-slate-500">Bloqué</span>'}
+                        </div>
+                        <h4 class="text-xs font-extrabold text-white">${b.title}</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5 leading-snug">${b.desc}</p>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('unlockedBadgesCount').textContent = `${unlockedCount} / ${BADGES.length}`;
+        }
+
+        function renderNotesHistory() {
+            const list = document.getElementById('notesHistoryList');
+            if (!state.notes || state.notes.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 italic py-3 text-center">Aucune séance enregistrée pour le moment.</p>`;
+                return;
+            }
+            list.innerHTML = state.notes.slice(0, 8).map(n => `
+                <div class="p-3 rounded-xl glass-card text-xs">
+                    <div class="flex justify-between text-[10px] font-mono text-gold mb-1">
+                        <span>Fluidité ${n.feeling || 4}/5</span>
+                        <span>${n.date}</span>
+                    </div>
+                    <p class="text-slate-200">${escapeHtml(n.text)}</p>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 11. CONFETTIS, RÉGLAGES, GITHUB PAGES & EXPORT ====================
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#FF5500', '#FFB800', '#10B981', '#38BDF8', '#FFFFFF'];
+            const pieces = Array.from({ length: 90 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                w: Math.random() * 8 + 5,
+                h: Math.random() * 5 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 3.8 + 2.5,
+                vx: (Math.random() - 0.5) * 2.4,
+                rot: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 8
+            }));
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.y += p.vy; p.x += p.vx; p.rot += p.vRot;
+                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+                });
+                if (++frame < 150) requestAnimationFrame(animate);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            animate();
+        }
+
+        function showSettingsFeedback(msg) {
+            const el = document.getElementById('settingsFeedbackMsg');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function saveRaceSettings() {
+            state.raceName = document.getElementById('raceNameInput').value.trim() || "Meeting de Clamart";
+            state.raceDate = document.getElementById('raceDateInput').value || defaultRaceDate();
+            saveState();
+            renderAll();
+            showSettingsFeedback("Objectif de compétition mis à jour !");
+        }
+
+        function downloadIndexHtml() {
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showSettingsFeedback("Fichier index.html prêt pour ton dépôt GitHub Pages !");
+        }
+
+        async function shareAppUrl() {
+            const shareData = {
+                title: "ROAD TO SUB 7'20 — Ismael Fofana",
+                text: "Mon application d'entraînement sprint 60m & mobilité quotidienne",
+                url: window.location.href
+            };
+            if (navigator.share) {
+                try { await navigator.share(shareData); } catch (e) {}
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = window.location.href;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                showSettingsFeedback("Lien copié dans le presse-papiers !");
+            }
+        }
+
+        function exportBackupJson() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+            const a = document.createElement('a');
+            a.href = dataStr;
+            a.download = `sub720_ismael_${getDateStr(0)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showSettingsFeedback("Sauvegarde JSON téléchargée !");
+        }
+
+        function copyBackupJsonToClipboard() {
+            const ta = document.createElement('textarea');
+            ta.value = JSON.stringify(state);
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showSettingsFeedback("Sauvegarde JSON copiée dans le presse-papiers !");
+        }
+
+        function importBackupJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (typeof imported.streak === 'number') {
+                        state = { ...state, ...imported };
+                        saveState();
+                        renderAll();
+                        showSettingsFeedback("Données restaurées avec succès !");
+                    }
+                } catch (err) {
+                    showSettingsFeedback("Fichier JSON invalide.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function simulateExtraStreakDay() {
+            state.streak += 1;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            if (state.streak % 7 === 0 && state.jokers < 2) state.jokers += 1;
+            state.totalSessions += 1;
+            state.xp += 150;
+            const today = getDateStr(0);
+            state.lastCompletedDate = today;
+            if (!state.completedDates.includes(today)) state.completedDates.push(today);
+            checkAndUnlockBadges();
+            saveState();
+            renderAll();
+            showSettingsFeedback(`Simulation : Strike à ${state.streak} jours (+150 XP) !`);
+        }
+
+        let resetArmed = false;
+        function triggerResetConfirmation() {
+            const btn = document.getElementById('resetTriggerBtn');
+            if (!resetArmed) {
+                resetArmed = true;
+                btn.textContent = "Confirmer la suppression ?";
+                return;
+            }
+            localStorage.removeItem(STORAGE_KEY);
+            window.location.reload();
+        }
+
+        // ==================== INITIALISATION AU CHARGEMENT ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            checkIosStandalone();
+            updateAudioVoiceUi();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
